@@ -1,0 +1,1317 @@
+:root {
+    --red: #e00000;
+    --red-light: #ff3030;
+    --black: #030303;
+    --white: #f4f4f4;
+    --grey: #999999;
+}
+
+/* =========================
+   GRUNDLAGEN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #030303;
+    color: var(--white);
+    font-family: "Inter", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================
+   HINTERGRUND
+   GUTER KONTRAST + LESBARKEIT
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.72),
+            rgba(0, 0, 0, 0.86)
+        ),
+        url(https://wiki.gta5rp.com/_next/image?url=%2Ffactions%2Fpreview%2Fbloods.webp&w=3840&q=75)
+        center center / cover no-repeat;
+
+    filter:
+        saturate(1.25)
+        contrast(1.1)
+        brightness(0.9);
+
+    z-index: -10;
+}
+
+/* leichter roter Glow */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 0, 0, 0.08),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 0, 0, 0.06),
+            transparent 40%
+        );
+
+    pointer-events: none;
+    z-index: -9;
+}
+
+/* =========================
+   LOADING SCREEN
+========================= */
+
+#loader {
+    position: fixed;
+    inset: 0;
+
+    background: #020202;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 99999;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    width: min(500px, 85%);
+    text-align: center;
+}
+
+.loader-logo {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: clamp(70px, 12vw, 130px);
+
+    letter-spacing: 12px;
+
+    color: white;
+
+    text-shadow:
+        0 0 10px rgba(255, 0, 0, 0.9),
+        0 0 35px rgba(255, 0, 0, 0.5),
+        0 0 80px rgba(255, 0, 0, 0.2);
+
+    animation: loaderPulse 1.4s infinite alternate;
+}
+
+.loader-line {
+    width: 100%;
+    height: 2px;
+
+    background: #202020;
+
+    margin: 30px 0 18px;
+
+    overflow: hidden;
+}
+
+.loader-line span {
+    display: block;
+
+    width: 0%;
+    height: 100%;
+
+    background: var(--red);
+
+    box-shadow:
+        0 0 10px red,
+        0 0 25px red;
+
+    transition: width 0.15s ease;
+}
+
+.loader-content p {
+    color: #888;
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+}
+
+.loader-percent {
+    margin-top: 12px;
+
+    color: var(--red-light);
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 78px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 6%;
+
+    background: rgba(0, 0, 0, 0.78);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    z-index: 1000;
+}
+
+.nav-logo {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 27px;
+
+    letter-spacing: 5px;
+
+    color: white;
+}
+
+.nav-logo span {
+    color: var(--red);
+
+    margin-right: 8px;
+}
+
+.navbar nav {
+    display: flex;
+
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: #aaaaaa;
+
+    text-decoration: none;
+
+    text-transform: uppercase;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: white;
+
+    text-shadow:
+        0 0 15px red;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.90),
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.90)
+        );
+}
+
+.hero-content {
+    position: relative;
+
+    z-index: 3;
+
+    width: min(1000px, 90%);
+
+    text-align: center;
+}
+
+.hero-tag {
+    color: var(--red-light);
+
+    font-size: 11px;
+
+    letter-spacing: 6px;
+
+    font-weight: 800;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: clamp(100px, 17vw, 240px);
+
+    line-height: 0.72;
+
+    letter-spacing: 4px;
+
+    color: var(--red);
+
+    text-shadow:
+        0 0 20px rgba(255, 0, 0, 0.35),
+        0 0 60px rgba(255, 0, 0, 0.2);
+}
+
+.hero h1 span {
+    display: block;
+
+    color: white;
+}
+
+.hero-line {
+    width: 100px;
+
+    height: 3px;
+
+    background: var(--red);
+
+    margin: 35px auto 25px;
+
+    box-shadow:
+        0 0 15px red,
+        0 0 35px rgba(255, 0, 0, 0.5);
+}
+
+.hero-content > p {
+    max-width: 700px;
+
+    margin: auto;
+
+    color: #dddddd;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.hero-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    margin-top: 35px;
+
+    padding: 16px 25px;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    border:
+        1px solid rgba(255, 0, 0, 0.6);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    transition: 0.35s;
+}
+
+.hero-button span {
+    color: var(--red);
+
+    font-size: 18px;
+}
+
+.hero-button:hover {
+    background: var(--red);
+
+    box-shadow:
+        0 0 40px rgba(255, 0, 0, 0.35);
+
+    transform: translateY(-3px);
+}
+
+.scroll-indicator {
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 8px;
+
+    letter-spacing: 4px;
+
+    color: #999;
+
+    text-align: center;
+}
+
+.scroll-indicator span {
+    display: block;
+
+    width: 1px;
+
+    height: 45px;
+
+    background:
+        linear-gradient(
+            white,
+            transparent
+        );
+
+    margin: 10px auto 0;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+    position: relative;
+
+    padding: 150px 7%;
+
+    max-width: 1500px;
+
+    margin: auto;
+}
+
+.section-heading {
+    margin-bottom: 70px;
+}
+
+.section-heading span {
+    color: var(--red);
+
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    font-weight: 800;
+}
+
+.section-heading h2 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: clamp(60px, 8vw, 110px);
+
+    letter-spacing: 3px;
+
+    margin-top: 8px;
+
+    color: white;
+
+    text-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.9);
+}
+
+.heading-line {
+    width: 90px;
+
+    height: 3px;
+
+    background: var(--red);
+
+    margin-top: 20px;
+
+    box-shadow:
+        0 0 20px red;
+}
+
+/* =========================
+   BIOGRAPHIE
+========================= */
+
+.bio-layout {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 25px;
+}
+
+.info-card {
+    position: relative;
+
+    padding: 45px;
+
+    min-height: 350px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(10, 10, 10, 0.88),
+            rgba(20, 20, 20, 0.72)
+        );
+
+    border:
+        1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+
+    transition: 0.4s;
+}
+
+.info-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    right: -70px;
+    bottom: -70px;
+
+    background: var(--red);
+
+    filter: blur(90px);
+
+    opacity: 0.18;
+}
+
+.info-card:hover {
+    transform: translateY(-8px);
+
+    border-color:
+        rgba(255, 0, 0, 0.5);
+}
+
+.ic-card {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(70, 0, 0, 0.60),
+            rgba(10, 10, 10, 0.82)
+        );
+}
+
+.card-number {
+    position: absolute;
+
+    right: 25px;
+    top: 20px;
+
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 80px;
+
+    color:
+        rgba(255, 255, 255, 0.05);
+}
+
+.card-icon {
+    color: var(--red);
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    font-weight: 800;
+}
+
+.info-card h3 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 45px;
+
+    margin: 15px 0 40px;
+
+    color: white;
+}
+
+.info-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 17px 0;
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.10);
+}
+
+.info-row span {
+    color: #999999;
+
+    font-size: 12px;
+}
+
+.info-row strong {
+    color: white;
+
+    font-size: 13px;
+}
+
+/* =========================
+   GESCHICHTE
+========================= */
+
+.story-container {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        180px 1fr;
+
+    background:
+        rgba(0, 0, 0, 0.78);
+
+    border-left:
+        3px solid var(--red);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.5);
+
+    padding: 70px;
+
+    overflow: hidden;
+}
+
+.story-number {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 170px;
+
+    color:
+        rgba(255, 0, 0, 0.12);
+
+    line-height: 0.7;
+}
+
+.story-text {
+    max-width: 900px;
+}
+
+.quote-mark {
+    font-family: Georgia, serif;
+
+    font-size: 100px;
+
+    color: var(--red);
+
+    line-height: 0.5;
+}
+
+.story-text p {
+    color: #d0d0d0;
+
+    font-size: 16px;
+
+    line-height: 2;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.story-highlight {
+    color: white !important;
+
+    font-weight: 700;
+}
+
+/* =========================
+   MOTIVATION
+========================= */
+
+.motivation-box {
+    border:
+        1px solid rgba(255, 0, 0, 0.30);
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(70, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.88)
+        );
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.6);
+
+    overflow: hidden;
+}
+
+.motivation-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 20px 35px;
+
+    background:
+        rgba(0, 0, 0, 0.35);
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    color: #999;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+}
+
+.motivation-content {
+    padding: 70px;
+}
+
+.big-quote {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size:
+        clamp(55px, 8vw, 110px);
+
+    line-height: 0.8;
+
+    color:
+        rgba(255, 255, 255, 0.08);
+
+    margin-bottom: 40px;
+}
+
+.motivation-content p {
+    max-width: 950px;
+
+    color: #d0d0d0;
+
+    font-size: 16px;
+
+    line-height: 2;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* =========================
+   VORSCHLÄGE
+========================= */
+
+.concept-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.concept-card {
+    position: relative;
+
+    min-height: 250px;
+
+    padding: 35px;
+
+    background:
+        rgba(5, 5, 5, 0.82);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.09);
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.4);
+
+    transition: 0.35s;
+
+    overflow: hidden;
+}
+
+.concept-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: var(--red);
+
+    transition: 0.4s;
+}
+
+.concept-card:hover::before {
+    width: 100%;
+}
+
+.concept-card:hover {
+    transform: translateY(-7px);
+
+    background:
+        rgba(35, 0, 0, 0.90);
+
+    border-color:
+        rgba(255, 0, 0, 0.35);
+}
+
+.concept-card > span {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 55px;
+
+    color:
+        rgba(255, 0, 0, 0.4);
+}
+
+.concept-card h3 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 27px;
+
+    margin: 10px 0;
+
+    color: white;
+}
+
+.concept-card p {
+    color: #bdbdbd;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.concept-card.featured {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(100, 0, 0, 0.55),
+            rgba(5, 5, 5, 0.85)
+        );
+
+    border-color:
+        rgba(255, 0, 0, 0.35);
+}
+
+/* =========================
+   LEADER
+========================= */
+
+.leader-card {
+    display: grid;
+
+    grid-template-columns:
+        120px 1fr;
+
+    background:
+        rgba(5, 5, 5, 0.88);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.09);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.5);
+
+    min-height: 500px;
+}
+
+.leader-side {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-right:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    background:
+        linear-gradient(
+            rgba(100, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.2)
+        );
+}
+
+.vertical-text {
+    writing-mode: vertical-rl;
+
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 45px;
+
+    color:
+        rgba(255, 0, 0, 0.65);
+
+    letter-spacing: 5px;
+}
+
+.leader-content {
+    padding: 70px;
+}
+
+.leader-content p {
+    max-width: 900px;
+
+    color: #d0d0d0;
+
+    line-height: 2;
+
+    font-size: 16px;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* =========================
+   RÄNGE
+========================= */
+
+.rank-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+.rank-card {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        90px 1fr;
+
+    min-height: 150px;
+
+    background:
+        rgba(5, 5, 5, 0.86);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.35);
+
+    overflow: hidden;
+
+    transition: 0.35s;
+}
+
+.rank-card:hover {
+    transform: translateX(8px);
+
+    border-color:
+        rgba(255, 0, 0, 0.4);
+
+    background:
+        rgba(45, 0, 0, 0.85);
+}
+
+.rank-card > span {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 55px;
+
+    color:
+        rgba(255, 0, 0, 0.45);
+
+    border-right:
+        1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rank-card > div {
+    padding: 30px;
+}
+
+.rank-card small {
+    color: #777;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+}
+
+.rank-card h3 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 29px;
+
+    margin: 4px 0 8px;
+
+    color: white;
+}
+
+.rank-card p {
+    color: #b0b0b0;
+
+    font-size: 11px;
+}
+
+.rank-card.vice {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(80, 0, 0, 0.55),
+            rgba(5, 5, 5, 0.88)
+        );
+}
+
+.rank-card.leader {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(150, 0, 0, 0.55),
+            rgba(35, 0, 0, 0.85)
+        );
+
+    border-color:
+        rgba(255, 0, 0, 0.55);
+
+    box-shadow:
+        0 0 40px rgba(255, 0, 0, 0.12);
+}
+
+.rank-card.leader > span {
+    color: var(--red);
+}
+
+/* =========================
+   SCHLUSSWORT
+========================= */
+
+.final-section {
+    position: relative;
+
+    min-height: 80vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 120px 7%;
+
+    overflow: hidden;
+}
+
+.final-glow {
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    background: red;
+
+    filter: blur(250px);
+
+    opacity: 0.08;
+}
+
+.final-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 900px;
+}
+
+.final-content > span {
+    color: var(--red);
+
+    font-size: 10px;
+
+    letter-spacing: 6px;
+
+    font-weight: 800;
+}
+
+.final-content h2 {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size:
+        clamp(80px, 13vw, 190px);
+
+    line-height: 0.75;
+
+    margin: 30px 0;
+
+    color: white;
+
+    text-shadow:
+        0 3px 20px rgba(0, 0, 0, 0.9);
+}
+
+.final-content h2 strong {
+    color: var(--red);
+
+    text-shadow:
+        0 0 40px rgba(255, 0, 0, 0.35);
+}
+
+.final-line {
+    width: 80px;
+
+    height: 3px;
+
+    background: var(--red);
+
+    margin: 40px auto;
+
+    box-shadow:
+        0 0 20px red;
+}
+
+.final-content p {
+    color: #cccccc;
+
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.signature {
+    font-family: "Bebas Neue", Impact, sans-serif;
+
+    font-size: 50px;
+
+    color: white;
+
+    margin-top: 45px;
+
+    transform: rotate(-3deg);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 30px 7%;
+
+    background:
+        rgba(0, 0, 0, 0.8);
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    color: #777;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+}
+
+/* =========================
+   CURSOR
+========================= */
+
+.cursor-glow {
+    position: fixed;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 0, 0, 0.06);
+
+    filter: blur(70px);
+
+    transform:
+        translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes loaderPulse {
+
+    from {
+        opacity: 0.6;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .navbar nav {
+        display: none;
+    }
+
+    .bio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .concept-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .story-container {
+        grid-template-columns: 1fr;
+        padding: 40px;
+    }
+
+    .story-number {
+        display: none;
+    }
+
+    .leader-card {
+        grid-template-columns: 70px 1fr;
+    }
+
+    .leader-content {
+        padding: 40px;
+    }
+}
+
+/* =========================
+   HANDY
+========================= */
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 100px 5%;
+    }
+
+    .concept-grid,
+    .rank-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card {
+        padding: 30px;
+    }
+
+    .motivation-content {
+        padding: 35px;
+    }
+
+    .leader-card {
+        grid-template-columns: 1fr;
+    }
+
+    .leader-side {
+        height: 70px;
+
+        border-right: none;
+
+        border-bottom:
+            1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .vertical-text {
+        writing-mode: initial;
+    }
+
+    .leader-content {
+        padding: 35px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
